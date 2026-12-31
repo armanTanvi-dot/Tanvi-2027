@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027, Tanvi</title>
+<style>
+  :root {
+    --bg-top: #181020;
+    --bg-mid: #2d172c;
+    --bg-bot: #4a2039;
+    --card: rgba(255, 245, 248, 0.085);
+    --card-border: rgba(255, 198, 214, 0.22);
+    --ink: #fff4f6;
+    --muted: #dfc3cd;
+    --rose: #ff6e91;
+    --rose-deep: #d9416c;
+    --gold: #f6d186;
+    --blush: #ffd1dc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 16% 10%, rgba(255, 110, 145, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 86% 18%, rgba(246, 209, 134, 0.16) 0%, transparent 42%),
+      linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    background-attachment: fixed;
+    line-height: 1.55;
+    padding-bottom: 64px;
+    overflow-x: hidden;
+  }
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 900;
+  }
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  /* Header + Hero Photo */
+  header {
+    text-align: center;
+    padding: 18px 8px 10px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(246, 209, 134, 0.12);
+    border: 1px solid rgba(246, 209, 134, 0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero-frame {
+    position: relative;
+    width: 210px;
+    height: 256px;
+    margin: 0 auto 18px;
+    padding: 6px;
+    border-radius: 120px 120px 28px 28px;
+    background: linear-gradient(145deg, var(--gold), var(--rose), rgba(255, 255, 255, 0.35));
+    box-shadow: 0 18px 42px rgba(255, 110, 145, 0.28), 0 0 0 8px rgba(255, 255, 255, 0.04);
+  }
+  .hero-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 114px 114px 23px 23px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #3c1e3b, #6f2b4f);
+  }
+  .hero-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: none;
+    cursor: pointer;
+  }
+  .ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    color: var(--blush);
+  }
+  .ph .ph-big {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+  .ph .ph-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    opacity: 0.9;
+  }
+  h1 {
+    font-size: clamp(31px, 8vw, 42px);
+    line-height: 1.16;
+    font-weight: 700;
+    color: #fff;
+  }
+  h1 span { color: var(--rose); font-style: italic; }
+  .subtitle {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .music-row { margin-top: 16px; }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.16s ease, background 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn-rose {
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(255, 110, 145, 0.32);
+  }
+  .btn-soft {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--blush);
+    border: 1px solid rgba(255, 209, 220, 0.3);
+  }
+
+  /* Panels */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 20px 18px;
+    margin-top: 18px;
+    box-shadow: 0 14px 36px rgba(10, 4, 15, 0.32);
+  }
+  .panel h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .panel-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* Countdown */
+  .cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .cd-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 209, 220, 0.18);
+    border-radius: 16px;
+    padding: 12px 4px;
+    text-align: center;
+  }
+  .cd-num {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-lbl {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+  }
+  .live-banner {
+    display: none;
+    text-align: center;
+    padding: 18px 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 110, 145, 0.32), rgba(246, 209, 134, 0.22));
+    border: 1px solid rgba(246, 209, 134, 0.45);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .live-banner small {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--blush);
+  }
+
+  /* Memories Slideshow */
+  .reel-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 410px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(155deg, #381c36, #652647);
+    border: 1px solid rgba(255, 209, 220, 0.26);
+    cursor: pointer;
+  }
+  .reel-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: none;
+    transition: opacity 0.35s ease;
+  }
+  .reel-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 36px 14px 14px;
+    background: linear-gradient(to top, rgba(20, 8, 22, 0.88), transparent);
+    pointer-events: none;
+  }
+  .reel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .reel-cap {
+    font-size: 13px;
+    color: #fff;
+    margin-top: 2px;
+  }
+  .reel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .reel-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .dot.active {
+    width: 22px;
+    border-radius: 999px;
+    background: var(--rose);
+  }
+  .ctrl-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 209, 220, 0.25);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ctrl-btn:active { transform: scale(0.94); }
+
+  /* Polaroid Photo Wall */
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 12px;
+    padding: 4px 2px;
+  }
+  .polaroid {
+    background: #fff8f9;
+    color: #361c2e;
+    padding: 8px 8px 14px;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(10, 4, 15, 0.4);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
+  .polaroid:nth-child(even) { transform: rotate(1.6deg); }
+  .polaroid:hover, .polaroid:active {
+    transform: rotate(0deg) scale(1.03);
+    z-index: 3;
+  }
+  .pol-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 6px;
+    overflow: hidden;
+    background: linear-gradient(150deg, #4b2342, #87355c);
+  }
+  .pol-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: none;
+  }
+  .pol-cap {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #4f233b;
+  }
+
+  /* Heart Pulse */
+  .heart-stage { text-align: center; }
+  .heart-btn {
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 173, 196, 0.45);
+    background: radial-gradient(circle at 32% 28%, #ff8fab, #c93860);
+    color: #fff;
+    font-size: 44px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(255, 110, 145, 0.42);
+    animation: beat 1.7s ease-in-out infinite;
+    margin: 6px auto 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .heart-btn:active { transform: scale(0.9); animation: none; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.08); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.05); }
+  }
+  .heart-stat {
+    font-size: 13.5px;
+    color: var(--blush);
+    min-height: 22px;
+  }
+
+  /* 2027 Promise */
+  .promise-box { text-align: center; }
+  .promise-actions {
+    position: relative;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  #btn-no {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--muted);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.2s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .couple-pass {
+    display: none;
+    margin-top: 14px;
+    padding: 18px 14px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255, 244, 246, 0.96), rgba(255, 226, 234, 0.96));
+    color: #2f182e;
+    border: 2px dashed #d9416c;
+  }
+  .couple-pass.show { display: block; }
+  .pass-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #b02e54;
+  }
+  .couple-pass h3 { font-size: 20px; margin: 6px 0 4px; }
+  .pass-code {
+    display: inline-block;
+    margin-top: 8px;
+    background: #2f182e;
+    color: var(--gold);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+  }
+
+  /* Letter */
+  .envelope {
+    text-align: center;
+    background: rgba(255, 244, 246, 0.06);
+    border: 1px solid rgba(246, 209, 134, 0.28);
+    border-radius: 20px;
+    padding: 20px 14px;
+  }
+  .wax-btn {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2px solid rgba(246, 209, 134, 0.55);
+    background: radial-gradient(circle at 32% 30%, #e04a6d, #8a1936);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(138, 25, 54, 0.5);
+    font-family: inherit;
+  }
+  .wax-btn:active { transform: scale(0.92); }
+  .letter-body {
+    display: none;
+    text-align: left;
+    margin-top: 16px;
+    padding: 18px 16px;
+    border-radius: 16px;
+    background: #fff7f8;
+    color: #361d2e;
+    font-size: 14.5px;
+    line-height: 1.68;
+    border: 1px solid rgba(217, 65, 108, 0.22);
+  }
+  .letter-body.open { display: block; }
+  .sign {
+    margin-top: 12px;
+    text-align: right;
+    font-weight: 700;
+    color: #c2315b;
+  }
+
+  /* Wish List */
+  .wish-form { display: flex; gap: 8px; }
+  .wish-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 209, 220, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .wish-input::placeholder { color: rgba(223, 195, 205, 0.75); }
+  .wish-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wish-item {
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--rose);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 980;
+    background: rgba(14, 6, 16, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 16px;
+    border: 2px solid rgba(246, 209, 134, 0.45);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+  }
+  .lb-title {
+    margin-top: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .lb-cap {
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: var(--blush);
+    max-width: 380px;
+  }
+  .lb-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<canvas id="fx-canvas"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="tag">31 Dec &bull; New Year 2027</div>
+
+    <div class="hero-frame">
+      <div class="hero-inner" onclick="openHeroLightbox()">
+        <img id="hero-img" alt="Tanvi and Arman">
+        <div class="ph" id="hero-ph">
+          <span class="ph-big serif">A &hearts; T</span>
+          <span class="ph-sub">Upload <b>hero.jpg</b> in repo</span>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="serif">Happy New Year,<br><span>My Tanvi</span> &#10084;&#65039;</h1>
+    <p class="subtitle">Saal badal raha hai, par mera dil abhi bhi sirf aapke paas hai &mdash; Arman.</p>
+    <div class="music-row">
+      <button class="btn btn-soft" id="music-btn" onclick="toggleMusic()">&#127925; Play Soft Tune</button>
+    </div>
+  </header>
+
+  <!-- Countdown -->
+  <section class="panel">
+    <h2 class="serif" id="cd-heading">Counting Down to 2027</h2>
+    <p class="panel-note" id="cd-note">Har naye second ke saath, ek aur khoobsurat saal aapke saath.</p>
+    <div class="cd-grid" id="cd-grid">
+      <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Hrs</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Min</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Sec</span></div>
+    </div>
+    <div class="live-banner serif" id="live-banner">
+      Happy New Year 2027, Tanvi! &#10024;&#10084;&#65039;
+      <small>Thank you 2026 ko itna special banane ke liye &mdash; Arman</small>
+    </div>
+  </section>
+
+  <!-- Auto-Play Memories Reel -->
+  <section class="panel">
+    <h2 class="serif">Our Memories Reel</h2>
+    <p class="panel-note">Photo pe tap kijiye full-screen dekhne ke liye.</p>
+    <div class="reel-stage" onclick="openSlideLightbox()">
+      <img id="slide-img" alt="Memory Photo">
+      <div class="ph" id="slide-ph">
+        <span class="ph-big">&#128248;</span>
+        <span class="ph-sub" id="slide-ph-txt">Upload <b>photo1.jpg</b> in repo</span>
+      </div>
+      <div class="reel-overlay">
+        <div class="reel-title serif" id="slide-title">My Favorite Smile</div>
+        <div class="reel-cap" id="slide-cap">2026 ka sabse pyara moment aapke sath.</div>
+      </div>
+    </div>
+    <div class="reel-controls">
+      <button class="ctrl-btn" onclick="prevSlide()">&#10094; Prev</button>
+      <div class="reel-dots" id="reel-dots"></div>
+      <button class="ctrl-btn" id="auto-btn" onclick="toggleAuto()">Pause</button>
+      <button class="ctrl-btn" onclick="nextSlide()">Next &#10095;</button>
+    </div>
+  </section>
+
+  <!-- Polaroid Photo Wall -->
+  <section class="panel">
+    <h2 class="serif">Moments I Love</h2>
+    <p class="panel-note">Kisi bhi Polaroid pe tap karke zoom kijiye.</p>
+    <div class="polaroid-grid" id="polaroid-grid"></div>
+  </section>
+
+  <!-- Heart Pulse -->
+  <section class="panel heart-stage">
+    <h2 class="serif">Send a Virtual Hug</h2>
+    <p class="panel-note">Jab bhi mujhe miss karein, dil pe tap kar dijiyega.</p>
+    <button class="heart-btn" onclick="tapHeart()" aria-label="Tap heart">&#10084;&#65039;</button>
+    <p class="heart-stat" id="heart-note">Tap karke dekhiye kitna yaad karta hoon...</p>
+    <p class="panel-note" style="margin:4px 0 0">Hugs sent: <strong style="color:var(--gold)" id="heart-count">0</strong></p>
+  </section>
+
+  <!-- 2027 Promise -->
+  <section class="panel promise-box">
+    <h2 class="serif">Ek Chhota Sa Sawal</h2>
+    <p class="panel-note">2027 mein bhi aise hi mere saath rahengi na?</p>
+    <div class="promise-actions">
+      <button class="btn btn-rose" onclick="acceptPromise()">Haan, Always! &#10084;&#65039;</button>
+      <button class="btn" id="btn-no" onmouseenter="moveNo()" ontouchstart="moveNo(event)" onclick="moveNo()">Sochungi &#128540;</button>
+    </div>
+    <div class="couple-pass" id="couple-pass">
+      <div class="pass-tag">Official 2027 Couple Pass</div>
+      <h3 class="serif">Arman &hearts; Tanvi</h3>
+      <p style="font-size:13px;color:#5a334a">Unlimited dates, late-night talks, hugs aur har mushkil mein saath &mdash; valid for 2027 and beyond.</p>
+      <span class="pass-code">FOREVER-2027</span>
+    </div>
+  </section>
+
+  <!-- Love Letter -->
+  <section class="panel">
+    <h2 class="serif">A Note From My Heart</h2>
+    <p class="panel-note">Seal pe tap karke open kijiye.</p>
+    <div class="envelope">
+      <button class="wax-btn" id="wax-btn" onclick="openLetter()">OPEN<br>LETTER</button>
+      <div class="letter-body" id="letter-body">
+        My Tanvi,<br><br>
+        Sacchi bolu toh 2026 ka sabse acha hissa aap rahi hain. Aapke sath baat karna, chhoti-chhoti baaton pe hasna, aur aapka meri life mein hona &mdash; sab kuch bahut special lagta hai.<br><br>
+        Naye saal mein mujhe zyada kuch nahi chahiye, bas itna ki 2027 mein bhi aap aise hi mere sath rahein, hum aur yaadein banayein, aur aap hamesha khush rahein. Kisi bhi din mood off ho ya kuch bhi ho, main hamesha yahin hu aapke liye.<br><br>
+        Happy New Year 2027, jaan. Thank you meri zindagi mein aane ke liye.
+        <div class="sign">&mdash; Aapka, Arman &#10084;&#65039;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2027 Wish List -->
+  <section class="panel">
+    <h2 class="serif">Hamari 2027 Wish List</h2>
+    <p class="panel-note">2027 mein mere sath kya karna chahti hain? Likh ke screenshot bhej dijiyega.</p>
+    <div class="wish-form">
+      <input class="wish-input" id="wish-input" type="text" placeholder="Jaise: long drive, sunset date, movie...">
+      <button class="btn btn-rose" style="padding:10px 16px" onclick="addWish()">Add</button>
+    </div>
+    <div class="wish-list" id="wish-list"></div>
+  </section>
+
+  <footer>Made with love by Arman &bull; For Tanvi &bull; 2027 &#10024;</footer>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+  <img id="lb-img" alt="Zoomed Memory">
+  <div class="lb-title serif" id="lb-title"></div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+/* =================================================
+   EDIT APNI PHOTOS & CAPTIONS YAHAN SE
+   GitHub repo mein index.html ke sath upload karo:
+   hero.jpg, photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg
+   (.jpg / .jpeg / .png / .webp sab automatic detect honge)
+   ================================================= */
+var HERO_CONFIG = {
+  base: "hero",
+  title: "Arman & Tanvi",
+  caption: "Happy New Year 2027, meri jaan."
+};
+
+var PHOTO_ITEMS = [
+  { base: "photo1", title: "My Favorite Smile", caption: "2026 ka sabse pyara moment aapke sath." },
+  { base: "photo2", title: "Best Memories", caption: "Jitni baar dekhu, face pe smile aa jati hai." },
+  { base: "photo3", title: "Always Special", caption: "Har normal din aapke sath special ban jata hai." },
+  { base: "photo4", title: "Into 2027 Together", caption: "Aise hi hath pakad ke aage chalna hai." }
+];
+
+var EXTS = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
+var heroUrl = null;
+
+function resolveSmartImage(baseName, cb) {
+  var idx = 0;
+  function tryNext() {
+    if (idx >= EXTS.length) {
+      cb(null);
+      return;
+    }
+    var src = baseName + EXTS[idx];
+    idx++;
+    var test = new Image();
+    test.onload = function() { cb(src); };
+    test.onerror = function() { tryNext(); };
+    test.src = src;
+  }
+  tryNext();
+}
+
+/* --- Load Hero Photo --- */
+resolveSmartImage(HERO_CONFIG.base, function(url) {
+  if (!url) return;
+  heroUrl = url;
+  var img = document.getElementById("hero-img");
+  img.src = url;
+  img.style.display = "block";
+  document.getElementById("hero-ph").style.display = "none";
+});
+
+/* --- Build Polaroid Grid & Preload Gallery --- */
+var polGrid = document.getElementById("polaroid-grid");
+var dotsBox = document.getElementById("reel-dots");
+var curSlide = 0;
+var autoPlay = true;
+var slideTimer = null;
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function initGallery() {
+  var gridHtml = "";
+  var dotsHtml = "";
+  for (var i = 0; i < PHOTO_ITEMS.length; i++) {
+    gridHtml +=
+      "<div class=\"polaroid\" onclick=\"openPhotoLightbox(" + i + ")\">" +
+        "<div class=\"pol-frame\">" +
+          "<img id=\"pol-img-" + i + "\" alt=\"" + escapeHtml(PHOTO_ITEMS[i].title) + "\">" +
+          "<div class=\"ph\" id=\"pol-ph-" + i + "\">" +
+            "<span class=\"ph-big\" style=\"font-size:24px\">&#10084;&#65039;</span>" +
+            "<span class=\"ph-sub\">" + escapeHtml(PHOTO_ITEMS[i].base) + ".jpg</span>" +
+          "</div>" +
+        "</div>" +
+        "<div class=\"pol-cap serif\">" + escapeHtml(PHOTO_ITEMS[i].title) + "</div>" +
+      "</div>";
+    dotsHtml += "<button class=\"dot" + (i === 0 ? " active" : "") + "\" onclick=\"goSlide(" + i + ")\" aria-label=\"Photo " + (i + 1) + "\"></button>";
+  }
+  polGrid.innerHTML = gridHtml;
+  dotsBox.innerHTML = dotsHtml;
+
+  for (var j = 0; j < PHOTO_ITEMS.length; j++) {
+    loadOneGalleryPhoto(j);
+  }
+  renderSlide();
+  startAuto();
+}
+
+function loadOneGalleryPhoto(index) {
+  resolveSmartImage(PHOTO_ITEMS[index].base, function(url) {
+    PHOTO_ITEMS[index].url = url;
+    if (url) {
+      var pImg = document.getElementById("pol-img-" + index);
+      var pPh = document.getElementById("pol-ph-" + index);
+      if (pImg) {
+        pImg.src = url;
+        pImg.style.display = "block";
+      }
+      if (pPh) pPh.style.display = "none";
+    }
+    if (index === curSlide) renderSlide();
+  });
+}
+
+function renderSlide() {
+  var item = PHOTO_ITEMS[curSlide];
+  var sImg = document.getElementById("slide-img");
+  var sPh = document.getElementById("slide-ph");
+  var sPhTxt = document.getElementById("slide-ph-txt");
+  document.getElementById("slide-title").textContent = item.title;
+  document.getElementById("slide-cap").textContent = item.caption;
+
+  if (item.url) {
+    sImg.style.opacity = "0";
+    sImg.src = item.url;
+    sImg.style.display = "block";
+    sPh.style.display = "none";
+    setTimeout(function() { sImg.style.opacity = "1"; }, 30);
+  } else {
+    sImg.style.display = "none";
+    sPh.style.display = "flex";
+    sPhTxt.innerHTML = "Upload <b>" + escapeHtml(item.base) + ".jpg</b> in repo";
+  }
+
+  var dots = dotsBox.querySelectorAll(".dot");
+  for (var i = 0; i < dots.length; i++) {
+    dots[i].classList.toggle("active", i === curSlide);
+  }
+}
+
+function goSlide(i) {
+  curSlide = (i + PHOTO_ITEMS.length) % PHOTO_ITEMS.length;
+  renderSlide();
+  if (autoPlay) restartAuto();
+}
+function nextSlide() { goSlide(curSlide + 1); }
+function prevSlide() { goSlide(curSlide - 1); }
+
+function startAuto() {
+  stopAuto();
+  slideTimer = setInterval(function() {
+    curSlide = (curSlide + 1) % PHOTO_ITEMS.length;
+    renderSlide();
+  }, 4200);
+}
+function stopAuto() {
+  if (slideTimer) {
+    clearInterval(slideTimer);
+    slideTimer = null;
+  }
+}
+function restartAuto() {
+  stopAuto();
+  startAuto();
+}
+function toggleAuto() {
+  autoPlay = !autoPlay;
+  document.getElementById("auto-btn").textContent = autoPlay ? "Pause" : "Play";
+  if (autoPlay) startAuto();
+  else stopAuto();
+}
+
+/* --- Lightbox --- */
+function showLightbox(url, title, cap) {
+  if (!url) return;
+  document.getElementById("lb-img").src = url;
+  document.getElementById("lb-title").textContent = title || "";
+  document.getElementById("lb-cap").textContent = cap || "";
+  document.getElementById("lightbox").classList.add("open");
+}
+function openHeroLightbox() {
+  showLightbox(heroUrl, HERO_CONFIG.title, HERO_CONFIG.caption);
+}
+function openPhotoLightbox(idx) {
+  var item = PHOTO_ITEMS[idx];
+  showLightbox(item.url, item.title, item.caption);
+}
+function openSlideLightbox() {
+  openPhotoLightbox(curSlide);
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeLightbox();
+});
+
+initGallery();
+
+/* --- Soft Hearts & Sparkles Canvas --- */
+var canvas = document.getElementById("fx-canvas");
+var ctx = canvas.getContext("2d");
+var particles = [];
+var ambientTimer = 0;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+function addHeartBurst(count, originX, originY) {
+  var colors = ["#ff6e91", "#ffd1dc", "#f6d186", "#ff9ebb", "#ffffff"];
+  for (var i = 0; i < count; i++) {
+    var angle = Math.random() * Math.PI * 2;
+    var speed = 1.6 + Math.random() * 4.5;
+    particles.push({
+      x: originX !== undefined ? originX : Math.random() * canvas.width,
+      y: originY !== undefined ? originY : canvas.height * 0.28,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2.2,
+      size: 6 + Math.random() * 7,
+      alpha: 1,
+      decay: 0.01 + Math.random() * 0.012,
+      color: colors[i % colors.length],
+      kind: i % 3 === 0 ? "dot" : "heart"
+    });
+  }
+}
+
+function drawHeart(x, y, s, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, alpha);
+  ctx.fillStyle = color;
+  ctx.translate(x, y);
+  ctx.beginPath();
+  ctx.moveTo(0, s * 0.35);
+  ctx.bezierCurveTo(-s, -s * 0.45, -s * 0.5, -s * 1.15, 0, -s * 0.45);
+  ctx.bezierCurveTo(s * 0.5, -s * 1.15, s, -s * 0.45, 0, s * 0.35);
+  ctx.fill();
+  ctx.restore();
+}
+
+function loopFx() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ambientTimer++;
+  if (ambientTimer % 30 === 0 && particles.length < 85) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: canvas.height + 16,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: -0.7 - Math.random() * 0.6,
+      size: 4 + Math.random() * 5,
+      alpha: 0.52,
+      decay: 0.0018,
+      color: Math.random() > 0.45 ? "#ffd1dc" : "#f6d186",
+      kind: Math.random() > 0.4 ? "heart" : "dot"
+    });
+  }
+  for (var i = particles.length - 1; i >= 0; i--) {
+    var p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.alpha -= p.decay;
+    if (p.kind === "heart") {
+      drawHeart(p.x, p.y, p.size, p.color, p.alpha);
+    } else {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    if (p.alpha <= 0 || p.y < -40) particles.splice(i, 1);
+  }
+  requestAnimationFrame(loopFx);
+}
+loopFx();
+
+/* --- Countdown to 2027 (IST) --- */
+var targetTime = new Date("2027-01-01T00:00:00+05:30").getTime();
+var celebrated = false;
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+function updateCountdown() {
+  var diff = targetTime - Date.now();
+  if (diff <= 0) {
+    document.getElementById("cd-grid").style.display = "none";
+    document.getElementById("cd-note").style.display = "none";
+    document.getElementById("cd-heading").textContent = "Welcome 2027";
+    document.getElementById("live-banner").style.display = "block";
+    if (!celebrated) {
+      celebrated = true;
+      addHeartBurst(55, canvas.width / 2, canvas.height * 0.3);
+    }
+    return;
+  }
+  var d = Math.floor(diff / 86400000);
+  var h = Math.floor((diff % 86400000) / 3600000);
+  var m = Math.floor((diff % 3600000) / 60000);
+  var s = Math.floor((diff % 60000) / 1000);
+  document.getElementById("cd-d").textContent = pad(d);
+  document.getElementById("cd-h").textContent = pad(h);
+  document.getElementById("cd-m").textContent = pad(m);
+  document.getElementById("cd-s").textContent = pad(s);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* --- Soft Music Box Melody --- */
+var audioCtx = null;
+var musicTimer = null;
+var playing = false;
+var noteIdx = 0;
+var melody = [
+  261.6, 329.6, 392.0, 493.9,
+  246.9, 293.7, 392.0, 493.9,
+  220.0, 261.6, 329.6, 440.0,
+  174.6, 220.0, 261.6, 329.6
+];
+
+function playSoftNote(freq) {
+  if (!audioCtx) return;
+  var now = audioCtx.currentTime;
+  var osc = audioCtx.createOscillator();
+  var gain = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.08, now + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 1.4);
+}
+
+function toggleMusic() {
+  var btn = document.getElementById("music-btn");
+  if (!audioCtx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { btn.textContent = "Audio unavailable"; return; }
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!playing) {
+    playing = true;
+    btn.textContent = "\u23F8 Pause Soft Tune";
+    playSoftNote(melody[noteIdx % melody.length]);
+    noteIdx++;
+    musicTimer = setInterval(function() {
+      playSoftNote(melody[noteIdx % melody.length]);
+      noteIdx++;
+    }, 520);
+  } else {
+    playing = false;
+    clearInterval(musicTimer);
+    btn.textContent = "\uD83C\uDFB5 Play Soft Tune";
+  }
+}
+
+/* --- Heart Pulse Counter --- */
+var hugs = 0;
+var hugLines = [
+  "Ek tight wala hug aapke liye!",
+  "Abhi milne ka mann kar raha hai na?",
+  "Smile kijiye ab, Tanvi!",
+  "Miss you zyada wala!",
+  "2027 mein har hug asli mein denge."
+];
+function tapHeart() {
+  hugs++;
+  document.getElementById("heart-count").textContent = hugs;
+  document.getElementById("heart-note").textContent = hugLines[(hugs - 1) % hugLines.length];
+  addHeartBurst(16, canvas.width / 2, canvas.height * 0.45);
+  if (navigator.vibrate) {
+    try { navigator.vibrate(25); } catch (e) {}
+  }
+}
+
+/* --- 2027 Promise --- */
+var noTexts = ["Pakka nahi?", "Thoda soch lijiye!", "Aisa mat kijiye", "Upar wala button dabaiye"];
+var noCount = 0;
+function moveNo(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var btn = document.getElementById("btn-no");
+  var dx = Math.floor((Math.random() - 0.5) * 140);
+  var dy = Math.floor((Math.random() - 0.5) * 44);
+  btn.style.transform = "translate(" + dx + "px," + dy + "px)";
+  btn.textContent = noTexts[noCount % noTexts.length];
+  noCount++;
+}
+
+function acceptPromise() {
+  document.getElementById("couple-pass").classList.add("show");
+  addHeartBurst(45, canvas.width / 2, canvas.height * 0.55);
+}
+
+/* --- Letter --- */
+function openLetter() {
+  var body = document.getElementById("letter-body");
+  var btn = document.getElementById("wax-btn");
+  var open = body.classList.toggle("open");
+  btn.innerHTML = open ? "CLOSE<br>LETTER" : "OPEN<br>LETTER";
+  if (open) addHeartBurst(26, canvas.width / 2, canvas.height * 0.55);
+}
+
+/* --- 2027 Wish List --- */
+var defaultWishes = [
+  "Ek pyari si sunset date sath mein",
+  "Har mahine ek nayi memory banana"
+];
+function loadWishes() {
+  try {
+    var saved = localStorage.getItem("tanvi_2027_photo_wishes");
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  return defaultWishes.slice();
+}
+var wishItems = loadWishes();
+function renderWishes() {
+  document.getElementById("wish-list").innerHTML = wishItems.map(function(w) {
+    return "<div class=\"wish-item\">\u2764\uFE0F " + escapeHtml(w) + "</div>";
+  }).join("");
+}
+function addWish() {
+  var inp = document.getElementById("wish-input");
+  var val = inp.value.trim();
+  if (!val) return;
+  wishItems.unshift(val);
+  try {
+    localStorage.setItem("tanvi_2027_photo_wishes", JSON.stringify(wishItems));
+  } catch (e) {}
+  inp.value = "";
+  renderWishes();
+  addHeartBurst(18, canvas.width / 2, canvas.height * 0.65);
+}
+renderWishes();
+</script>
+</body>
+</html>
